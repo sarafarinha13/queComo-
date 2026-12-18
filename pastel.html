@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recetario · estilo pastel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd8d0;font-family:"Trebuchet MS","Avenir Next",system-ui,sans-serif;display:flex;gap:30px;padding:30px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;color:inherit;border:0;background:none}
+.app{--bg:#fbf3e4;--ink:#1c1712;--mute:#7d7366;--pink:#f7a8d0;--y:#f8e27a;--b:#c9dcf5;--g:#cfe3b0;--p:#f6c9dc;--chip:#fff;--cardbg:var(--y);
+  width:370px;min-height:780px;background:var(--bg);color:var(--ink);border-radius:38px;padding:22px 18px 100px;position:relative;overflow:hidden;box-shadow:0 10px 40px #0002}
+.status{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:14px;padding:0 6px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top h1{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.ic{width:42px;height:42px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:18px}
+.chips{display:flex;gap:8px;margin-bottom:16px;overflow:hidden}
+.chip{padding:8px 15px;border-radius:99px;background:var(--chip);font-size:13px;font-weight:700;white-space:nowrap}
+.chip.on{background:var(--pink)}
+.hero{border-radius:26px;background:var(--y);padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero small{font-size:12px;font-weight:700;color:#0008;letter-spacing:.06em;text-transform:uppercase}
+.hero h2{font-size:28px;line-height:1.05;letter-spacing:-.03em;margin:6px 0 14px;max-width:210px}
+.hero .go{background:var(--ink);color:#fff;border-radius:99px;padding:10px 20px;font-weight:800;font-size:14px}
+.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;background:var(--pink);border-radius:46% 54% 40% 60%/52% 40% 60% 48%}
+.hero i{position:absolute;right:22px;top:26px;font-style:normal;font-size:56px;z-index:1}
+.sec{font-size:15px;font-weight:800;margin:6px 4px 10px;display:flex;justify-content:space-between}
+.sec span{color:var(--mute);font-weight:600;font-size:12px}
+.card{border-radius:24px;padding:14px 16px;margin-bottom:12px;position:relative}
+.card.c0{background:var(--y)}.card.c1{background:var(--b)}.card.c2{background:var(--g)}.card.c3{background:var(--p)}
+.card h3{font-size:17px;letter-spacing:-.02em;max-width:230px}
+.tag{position:absolute;right:14px;top:14px;background:#fff9;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:800}
+.kv{display:flex;gap:6px;font-size:12px;margin-top:6px;color:#0009}
+.kv b{color:var(--ink);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;font-weight:700}
+.row .ver{background:#fff;border-radius:99px;padding:6px 14px}
+.nav{position:absolute;left:18px;right:18px;bottom:18px;height:62px;border-radius:99px;background:#17120f;display:flex;justify-content:space-around;align-items:center;color:#fff;font-size:20px}
+.nav .plus{width:52px;height:52px;border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-items:center;font-size:28px;font-weight:700;margin-top:-6px}
+/* variantes */
+.app[data-v="rosa"]{--bg:#f7cfe0;--chip:#fff8ee;--y:#fbe58a;--pink:#fff;}
+.app[data-v="rosa"] .chip.on{background:#17120f;color:#fff}
+.app[data-v="rosa"] .hero::after{background:#f58fbf}
+.app[data-v="rosa"] .nav .plus{background:var(--y)}
+.app[data-v="verde"]{--bg:#dfe9c8;--chip:#fbf3e4;--g:#f8e27a;--y:#fbf3e4;--p:#f6c9dc;}
+.app[data-v="verde"] .hero{background:#9bb35a}
+.app[data-v="verde"] .hero::after{background:#f8e27a}
+.app[data-v="verde"] .chip.on{background:#ee8122;color:#fff}
+.app[data-v="verde"] .nav .plus{background:#f8e27a}
+.app[data-v="verde"] .ic{background:#fbf3e4}
+</style></head><body>
+<script>
+const R=[["Albóndigas","40","Plato principal","🥓🍲",0],["Arroz 3 delicias","25","Arroz","🍚🍗🍄",1],["Arroz con solomillo y champiñones","35","Arroz","🍚🥩🍄",2],["Boquerones","15","Pescado","🐟",3]];
+const app=(v)=>`<div class="app" data-v="${v}"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+<div class="top"><h1>Recetario</h1><div class="ic">🔍</div></div>
+<div class="chips"><span class="chip on">Todas</span><span class="chip">Arroz</span><span class="chip">Pescado</span><span class="chip">Pollo</span><span class="chip">Pasta</span></div>
+<div class="hero"><small>¿Qué comemos hoy?</small><h2>Te sugerimos Poke</h2><i>🍚</i><button class="go">¡Dame ideas!</button></div>
+<div class="sec">Recetario A–Z <span>24 recetas</span></div>
+${R.map(r=>`<div class="card c${r[4]}"><span class="tag">${r[1]} min</span><h3>${r[0]}</h3>
+<div class="kv">Tipo: <b>${r[2]}</b></div><div class="row"><span>${r[3]}</span><span class="ver">Ver receta</span></div></div>`).join("")}
+<div class="nav"><span>♡</span><span>▦</span><span class="plus">+</span><span>✉</span><span>☺</span></div></div>`;
+document.body.innerHTML=["crema","rosa","verde"].map(app).join("");
+</script></body></html>
