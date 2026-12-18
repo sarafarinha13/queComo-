@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recetario · rojo y verde</title>
+<meta name="claude:search" content="Prototipo de una app móvil de recetario con botón de ideas, categorías y lista A–Z. Seis versiones estéticas intercambiables (cálido, cuaderno, noche, editorial, pop, oliva) con paleta oliva, naranja y marrón, y una vista para compararlas todas.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#e9e6e1;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#222}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+
+/* ───────── barra de versiones ───────── */
+.picker{position:sticky;top:0;z-index:50;background:#1d1b19;color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.picker::-webkit-scrollbar{display:none}
+.picker b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;white-space:nowrap;margin-right:4px}
+.picker button{white-space:nowrap;padding:7px 13px;border-radius:99px;background:#38342f;font-size:13px;font-weight:600}
+.picker button.on{background:#fff;color:#1d1b19}
+.picker .all{margin-left:auto;background:#ff7043;color:#fff}
+.stage{display:flex;justify-content:center;padding:24px 12px 60px}
+.stage.grid{flex-wrap:wrap;gap:28px;align-items:flex-start}
+.slot{width:100%;max-width:400px}
+.stage.grid .slot{width:360px}
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b655d;margin:0 6px 8px}
+
+/* ───────── app (todo con variables) ───────── */
+.app{
+  --cream:#f4ece7;--sage:#94a64f;--orange:#ee8122;--brown:#4a2c1d;--butter:#ffcc5c;--lav:#a99aee;
+  --bg:var(--cream);--ink:var(--brown);--mute:#8c7b6f;--accent:var(--orange);--accent-ink:#fff;--card:#e3e9c6;--line:var(--sage);
+  --c1:#f2b27a;--c2:#a7b86a;--c3:#ffd36e;--c4:#b9acf0;
+  --f-title:"Trebuchet MS","Avenir Next","Segoe UI",sans-serif;--f-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:26px;--r-btn:99px;--bw:0px;--shadow:none;--thumb-r:50%;--pill:#f9dca0;--pill-ink:var(--brown);
+  --title-w:800;--title-tr:none;--title-ls:-.02em;--btn-shadow:0 14px 40px #ee812255;--hero:var(--orange);--hero-ink:#fff;
+  background:var(--bg);color:var(--ink);font-family:var(--f-body);border-radius:34px;overflow:hidden;
+  padding:22px 20px 28px;min-height:760px;position:relative;box-shadow:0 10px 40px #0002;
+}
+.app h1,.app h2,.app .big,.app .rname,.app .letter{font-family:var(--f-title)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:34px;font-weight:var(--title-w);text-transform:var(--title-tr);letter-spacing:var(--title-ls)}
+.search{width:44px;height:44px;border-radius:50%;background:var(--card);border:var(--bw) solid var(--ink);display:grid;place-items:center;font-size:19px}
+.hero-wrap{display:grid;place-items:center;margin:26px 0 8px}
+.hero{width:176px;height:176px;border-radius:50%;background:var(--hero);color:var(--hero-ink);font-family:var(--f-title);font-weight:800;font-size:21px;line-height:1.15;text-transform:uppercase;box-shadow:var(--btn-shadow);border:var(--bw) solid var(--ink);transition:transform .15s}
+.hero:active{transform:scale(.95)}
+.sug{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:var(--r);padding:14px;border:var(--bw) solid var(--ink);box-shadow:var(--shadow)}
+.sug .info{flex:1}
+.rname{font-size:19px;font-weight:700}
+.meta{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin-top:5px}
+.sug .ver{color:var(--accent);font-weight:800;font-size:14px}
+.thumb{flex:none;width:58px;height:58px;border-radius:var(--thumb-r);border:var(--bw) solid var(--ink);
+  background:repeating-linear-gradient(135deg,var(--tc) 0 9px,color-mix(in srgb,var(--tc) 60%,#fff) 9px 18px)}
+.sug .thumb{width:62px;height:62px;border-radius:calc(var(--thumb-r) * .8)}
+.cats{display:flex;gap:10px;overflow-x:auto;margin:18px -20px 0;padding:4px 20px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;width:72px;height:72px;border-radius:calc(var(--r) * .7);background:var(--card);border:var(--bw) solid var(--ink);display:grid;place-items:center;font-size:11px;font-weight:700;padding-top:6px}
+.cat i{font-style:normal;font-size:26px;line-height:1}
+.cat.on{background:var(--accent);color:var(--accent-ink)}
+.add{display:block;margin:20px auto 22px;padding:13px 24px;border:2px solid var(--ink);border-radius:var(--r-btn);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;box-shadow:var(--shadow);background:var(--bg)}
+.sec{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.grp{display:flex;gap:14px;margin-bottom:10px}
+.letter-col{width:34px;flex:none;display:flex;flex-direction:column;align-items:center}
+.letter{font-size:32px;font-weight:800;line-height:1.1}
+.letter-col::after{content:"";flex:1;width:2px;background:var(--line);margin:6px 0;border-radius:2px}
+.rows{flex:1;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:14px;align-items:center}
+.row .thumb{width:56px;height:56px}
+.row .rname{font-size:17px;line-height:1.2}
+.pill{background:var(--pill);color:var(--pill-ink);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:var(--bw) solid var(--ink)}
+.row .meta{margin-top:6px}
+
+/* ───────── 1 · Cálido (base) ───────── */
+/* valores por defecto */
+
+/* ───────── 2 · Cuaderno de la abuela ───────── */
+.app[data-t="cuaderno"]{
+  --bg:#f5ecd9;--card:#fffaf0;--pill:#ffe3a0;--mute:#9a8470;
+  --f-title:"Bradley Hand","Segoe Print","Comic Sans MS","Marker Felt",cursive;--f-body:Georgia,serif;
+  --r:6px;--r-btn:4px;--shadow:2px 3px 0 #0000001a;--thumb-r:4px;--btn-shadow:3px 5px 0 #0003;--title-ls:0;
+  background-image:linear-gradient(90deg,transparent 46px,#ee812244 46px 48px,transparent 48px),repeating-linear-gradient(#0000 0 27px,#94a64f44 27px 28px);
+}
+.app[data-t="cuaderno"] .hero{border-radius:50% 46% 52% 48%/48% 52% 46% 50%;transform:rotate(-4deg);outline:3px dashed #fff9;outline-offset:-10px}
+.app[data-t="cuaderno"] .sug{transform:rotate(-1deg);background:#ffe9a8;border-radius:2px}
+.app[data-t="cuaderno"] .thumb{transform:rotate(-3deg);box-shadow:2px 3px 0 #0002;border:6px solid #fff}
+.app[data-t="cuaderno"] .row:nth-child(even) .thumb{transform:rotate(3deg)}
+.app[data-t="cuaderno"] .rname{font-weight:400;font-size:22px}
+.app[data-t="cuaderno"] .letter{font-weight:400;font-size:42px;color:var(--orange)}
+.app[data-t="cuaderno"] .letter-col::after{background:none;border-left:2px dotted var(--sage)}
+.app[data-t="cuaderno"] .top h1{font-weight:400;font-size:44px;transform:rotate(-2deg)}
+.app[data-t="cuaderno"] .add{border-style:dashed}
+.app[data-t="cuaderno"] .cat{box-shadow:var(--shadow);background:#fff}
+.app[data-t="cuaderno"] .cat.on{background:var(--sage)}
+
+/* ───────── 3 · Noche de cocina ───────── */
+.app[data-t="noche"]{
+  --bg:#2b1a12;--ink:#f6ede4;--mute:#a38f80;--accent:var(--butter);--accent-ink:#2b1a12;--card:#3d2619;--line:#6d7b36;--pill:#55361f;--pill-ink:#ffd9a0;
+  --c1:#ee8122;--c2:#94a64f;--c3:#ffcc5c;--c4:#a99aee;--r:22px;--hero:radial-gradient(circle at 35% 30%,#ffa04a,#ee8122 60%,#c9610f);--btn-shadow:0 0 0 8px #ee812222,0 0 70px #ee812266;
+}
+.app[data-t="noche"] .hero{background:var(--hero)}
+.app[data-t="noche"] .search{background:#55361f}
+.app[data-t="noche"] .add{border-color:var(--butter);color:var(--butter);background:transparent}
+.app[data-t="noche"] .thumb{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tc) 75%,#000) 0 9px,var(--tc) 9px 18px)}
+.app[data-t="noche"] .letter{color:var(--sage)}
+.app[data-t="noche"] .sug .ver{color:var(--butter)}
+.app[data-t="noche"] .cat:not(.on){background:#3d2619}
+
+/* ───────── 4 · Editorial ───────── */
+.app[data-t="editorial"]{
+  --bg:#f4ece7;--card:transparent;--pill:transparent;--line:var(--brown);--mute:#8c7b6f;--accent:var(--brown);
+  --f-title:"Didot","Bodoni 72","Playfair Display",Georgia,serif;--r:0;--r-btn:0;--thumb-r:0;--hero:var(--brown);--btn-shadow:none;--title-w:400;--title-ls:-.03em;
+}
+.app[data-t="editorial"] .top h1{font-size:54px;font-style:italic;line-height:.9}
+.app[data-t="editorial"] .search{background:none;border:1px solid var(--brown)}
+.app[data-t="editorial"] .hero{border-radius:0;width:100%;height:150px;font-weight:400;font-style:italic;font-size:44px;text-transform:none;letter-spacing:-.02em}
+.app[data-t="editorial"] .hero-wrap{display:block}
+.app[data-t="editorial"] .sug{border-top:1px solid var(--brown);border-bottom:1px solid var(--brown);padding:14px 0}
+.app[data-t="editorial"] .thumb{background:repeating-linear-gradient(135deg,var(--tc) 0 2px,#f4ece7 2px 9px)}
+.app[data-t="editorial"] .cat{width:auto;height:auto;padding:7px 14px;display:flex;gap:6px;border:1px solid var(--brown);border-radius:99px;font-weight:600;background:none}
+.app[data-t="editorial"] .cat i{font-size:14px}
+.app[data-t="editorial"] .cat.on{background:var(--orange);border-color:var(--orange)}
+.app[data-t="editorial"] .add{border-width:1px;font-weight:600;letter-spacing:.2em}
+.app[data-t="editorial"] .rname{font-weight:400;font-size:21px}
+.app[data-t="editorial"] .letter{font-size:52px;font-weight:400;font-style:italic;line-height:.9;color:var(--orange)}
+.app[data-t="editorial"] .letter-col::after{width:1px;background:var(--brown)}
+.app[data-t="editorial"] .pill{border:1px solid var(--brown)}
+
+/* ───────── 5 · Pop ───────── */
+.app[data-t="pop"]{
+  --bg:var(--butter);--mute:#5b4630;--accent:var(--orange);--card:#fff;--line:var(--brown);--pill:#c9d98f;
+  --c1:#f2b27a;--c2:var(--lav);--c3:#c9d98f;--c4:#ffe08a;
+  --f-title:"Arial Black","Helvetica Neue",Impact,sans-serif;--r:14px;--r-btn:12px;--bw:3px;--shadow:5px 5px 0 var(--brown);--thumb-r:12px;--hero:var(--orange);--btn-shadow:8px 8px 0 var(--brown);--title-w:900;--title-tr:uppercase;
+}
+.app[data-t="pop"] .cat{box-shadow:3px 3px 0 var(--brown)}
+.app[data-t="pop"] .cat.on{box-shadow:none;transform:translate(3px,3px);background:var(--sage);color:#fff}
+.app[data-t="pop"] .add{background:#fff;font-weight:900}
+.app[data-t="pop"] .row{background:#fff;border:3px solid var(--brown);border-radius:14px;padding:8px;box-shadow:4px 4px 0 var(--brown)}
+.app[data-t="pop"] .rname{font-weight:900;font-size:15px}
+.app[data-t="pop"] .letter{background:var(--brown);color:var(--butter);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;font-size:24px}
+.app[data-t="pop"] .letter-col::after{width:3px;background:var(--brown)}
+.app[data-t="pop"] .sug .ver{background:var(--brown);color:#fff;padding:4px 10px;border-radius:8px}
+.app[data-t="pop"] .sec{color:var(--brown);font-weight:900}
+.app[data-t="pop"] .search{box-shadow:3px 3px 0 var(--brown);background:#fff}
+
+/* ───────── 6 · Oliva ───────── */
+.app[data-t="oliva"]{
+  --bg:#94a64f;--ink:#3a2216;--mute:#e9efcf;--accent:var(--butter);--accent-ink:var(--brown);--card:#f4ece7;--line:#4a2c1d55;--pill:#ffe2a6;
+  --c1:#f2b27a;--c2:#b9acf0;--c3:#ffd36e;--c4:#c9d98f;
+  --f-title:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--r:32px;--thumb-r:38% 62% 55% 45%/50% 42% 58% 50%;--hero:var(--brown);--hero-ink:#f4ece7;--btn-shadow:0 18px 40px #4a2c1d66;
+}
+.app[data-t="oliva"] .hero{border-radius:62% 38% 55% 45%/46% 58% 42% 54%;width:190px;height:170px;text-transform:none;font-size:25px;font-style:italic;font-weight:700}
+.app[data-t="oliva"] .add{border-color:var(--brown);background:var(--butter);color:var(--brown)}
+.app[data-t="oliva"] .cat{background:#f4ece7;color:var(--brown)}
+.app[data-t="oliva"] .cat.on{background:var(--orange);color:#fff}
+.app[data-t="oliva"] .sug .ver{color:#c0560a}
+.app[data-t="oliva"] .search{background:#f4ece7}
+.app[data-t="oliva"] .sug .meta,.app[data-t="oliva"] .row .meta{color:#8c7b6f}
+.app[data-t="oliva"] .sec,.app[data-t="oliva"] .top h1,.app[data-t="oliva"] .letter,.app[data-t="oliva"] .row .rname{color:#fff9ef}
+.app[data-t="oliva"] .row .rname{color:#2f1a10}
+.app[data-t="oliva"] .row{background:#f4ece7;border-radius:24px;padding:8px}
+.app[data-t="oliva"] .letter-col::after{background:#4a2c1d55}
+
+/* ───────── Rojo y verde (sobre el diseño original) ───────── */
+.app[data-t="rv"]{--bg:#fbf3e4;--ink:#2a1b14;--mute:#8c7b6f;--accent:#cc3a23;--accent-ink:#fff;--card:#e3ebcf;--line:#4f7a35;
+ --c1:#f2b9ad;--c2:#b9d19a;--c3:#f6d5cc;--c4:#cfe0b0;--pill:#e3ebcf;--pill-ink:#2a1b14;--hero:#cc3a23;--hero-ink:#fff;--btn-shadow:0 14px 40px #cc3a2355}
+.app[data-t="rv"] .cat{background:#e3ebcf}
+.app[data-t="rv"] .cat.on{background:#cc3a23;color:#fff}
+.app[data-t="rv"] .search{background:#e3ebcf}
+.app[data-t="rv"] .sug .ver{color:#cc3a23}
+.app[data-t="rv"] .add{background:transparent}
+body{background:#ddd8d0}
+.picker{display:none}
+</style>
+</head>
+<body>
+<div class="picker" id="picker"></div>
+<div class="stage" id="stage"></div>
+
+<script>
+const THEMES=[["rv","Rojo y verde"]];const _OLD=[
+  ["calido","Cálido (base)"],["cuaderno","Cuaderno de la abuela"],["noche","Noche de cocina"],
+  ["editorial","Editorial"],["pop","Pop"],["oliva","Oliva"]
+];
+const CATS=[["🍚","Arroz"],["🐟","Pescado"],["🍗","Pollo"],["🍝","Pasta"],["🦐","Marisco"],["🥗","Ensalada"]];
+const R=[
+  ["Albóndigas",40,"🥓🍲",0],["Arroz 3 delicias",25,"🍚🍗🍄",1],["Arroz con solomillo y champiñones",35,"🍚🥩🍄",0],
+  ["Boquerones",15,"🐟",2],["Focaccia",60,"🍞",3],["Poke",20,"🍚🐟",1]
+];
+const TC=["--c1","--c2","--c3","--c4"];
+const th=i=>`style="--tc:var(${TC[i%4]})"`;
+const meta=(m,e)=>`<div class="meta"><span class="pill">${m} min</span><span>${e}</span></div>`;
+
+function appHTML(t){
+  const groups={};
+  R.slice().sort((a,b)=>a[0].localeCompare(b[0],"es")).forEach(r=>(groups[r[0][0]]??=[]).push(r));
+  const sug=R[5];
+  return `<div class="app" data-t="${t}">
+    <div class="top"><h1>Recetario</h1><button class="search" aria-label="Buscar">🔍</button></div>
+    <div class="hero-wrap"><button class="hero">¿Qué<br>como?</button></div>
+    <div class="cats">${CATS.map((c,i)=>`<button class="cat ${i==1?"on":""}"><i>${c[0]}</i>${c[1]}</button>`).join("")}</div>
+    <button class="add">+ Añadir receta</button>
+    <div class="sec">Recetario · A–Z</div>
+    ${Object.entries(groups).map(([l,rs])=>`<div class="grp"><div class="letter-col"><div class="letter">${l}</div></div>
+      <div class="rows">${rs.map(r=>`<div class="row"><div class="thumb" ${th(r[3])}></div>
+        <div><div class="rname">${r[0]}</div>${meta(r[1],r[2])}</div></div>`).join("")}</div></div>`).join("")}
+  </div>`;
+}
+
+let cur="rv", all=false;
+function render(){
+  document.getElementById("picker").innerHTML="<b>Estilo</b>"+THEMES.map(([k,n])=>
+    `<button class="${!all&&k==cur?"on":""}" data-k="${k}">${n}</button>`).join("")+
+    `<button class="all" data-all="1">${all?"Ver uno":"Comparar todos"}</button>`;
+  const st=document.getElementById("stage");
+  st.className="stage"+(all?" grid":"");
+  st.innerHTML=(all?THEMES:THEMES.filter(x=>x[0]==cur)).map(([k,n])=>
+    `<div class="slot"><div class="label">${n}</div>${appHTML(k)}</div>`).join("");
+}
+document.getElementById("picker").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.all){all=!all}else{cur=b.dataset.k;all=false;localStorage.setItem("t",cur)}
+  render();window.scrollTo(0,0);
+});
+render();
+</script>
+</body>
+</html>
