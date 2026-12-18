@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recetario · regla 60-30-10</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2a2622;font-family:"Trebuchet MS","Avenir Next",system-ui,sans-serif;display:flex;gap:34px 28px;padding:34px;flex-wrap:wrap;justify-content:center}
+.cell{width:370px;background:#2a2622}
+.head{display:flex;align-items:center;gap:14px;color:#fff;margin:0 4px 14px}
+.pie{width:64px;height:64px;border-radius:50%;flex:none;border:2px solid #fff3;background:conic-gradient(var(--d) 0 60%,var(--s) 60% 90%,var(--a) 90% 100%)}
+.head b{font-size:17px;display:block}.head span{font-size:12px;opacity:.75;line-height:1.5;display:block}
+.sq{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;border:1px solid #fff4;vertical-align:-1px}
+.app{width:370px;min-height:780px;background:var(--d);color:var(--ds);border-radius:38px;padding:22px 18px 100px;position:relative;overflow:hidden}
+.status{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:14px;padding:0 6px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top h1{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.ic{width:42px;height:42px;border-radius:50%;background:var(--s);display:grid;place-items:center;font-size:18px}
+.chips{display:flex;gap:8px;margin-bottom:16px;overflow:hidden}
+.chip{padding:8px 15px;border-radius:99px;border:2px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:var(--as)}
+.hero{border-radius:26px;background:var(--s);color:var(--ss);padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero small{font-size:12px;font-weight:700;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+.hero h2{font-size:28px;line-height:1.05;letter-spacing:-.03em;margin:6px 0 14px;max-width:210px}
+.hero .go{background:var(--d);color:var(--ds);border:0;font:inherit;border-radius:99px;padding:10px 20px;font-weight:800;font-size:14px}
+.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;background:var(--a);border-radius:46% 54% 40% 60%/52% 40% 60% 48%}
+.hero i{position:absolute;right:22px;top:26px;font-style:normal;font-size:56px;z-index:1}
+.sec{font-size:15px;font-weight:800;margin:6px 4px 10px;display:flex;justify-content:space-between}
+.sec span{opacity:.65;font-weight:600;font-size:12px}
+.card{border-radius:24px;padding:14px 16px;margin-bottom:12px;position:relative;background:var(--s);color:var(--ss)}
+.card h3{font-size:17px;letter-spacing:-.02em;max-width:230px}
+.tag{position:absolute;right:14px;top:14px;background:var(--d);color:var(--ds);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:800}
+.kv{display:flex;gap:6px;font-size:12px;margin-top:6px;opacity:.85}.kv b{font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;font-weight:700}
+.row .ver{background:var(--d);color:var(--ds);border-radius:99px;padding:6px 14px}
+.nav{position:absolute;left:18px;right:18px;bottom:18px;height:62px;border-radius:99px;background:var(--s);color:var(--ss);display:flex;justify-content:space-around;align-items:center;font-size:20px}
+.nav .plus{width:52px;height:52px;border-radius:50%;background:var(--a);color:var(--as);display:grid;place-items:center;font-size:28px;font-weight:700;margin-top:-6px}
+</style></head><body>
+<script>
+const R=[["Albóndigas","40","Plato principal","🥓🍲"],["Arroz 3 delicias","25","Arroz","🍚🍗🍄"],["Arroz con solomillo y champiñones","35","Arroz","🍚🥩🍄"],["Boquerones","15","Pescado","🐟"]];
+const V=[
+ {n:"A · Crema, verde y rojo",d:["Crema","#FBF3E4","#2A1B14"],s:["Verde","#4F7A35","#FFFFFF"],a:["Rojo","#CC3A23","#FFFFFF"],line:"#2a1b1433"},
+ {n:"B · Verde, crema y rojo",d:["Verde","#4F7A35","#FFFFFF"],s:["Crema","#FBF3E4","#2A1B14"],a:["Rojo","#CC3A23","#FFFFFF"],line:"#ffffff55"},
+ {n:"C · Crema, rojo y verde",d:["Crema","#FBF3E4","#2A1B14"],s:["Rojo","#CC3A23","#FFFFFF"],a:["Verde","#4F7A35","#FFFFFF"],line:"#2a1b1433"},
+ {n:"D · Verde claro, verde bosque y rojo",d:["Verde claro","#E3EBCF","#2A1B14"],s:["Verde bosque","#2F5A35","#FBF3E4"],a:["Rojo","#CC3A23","#FFFFFF"],line:"#2f5a3544"}];
+const sq=(c)=>`<i class="sq" style="background:${c[1]}"></i>`;
+document.body.innerHTML=V.map(v=>{
+ const st=`--d:${v.d[1]};--ds:${v.d[2]};--s:${v.s[1]};--ss:${v.s[2]};--a:${v.a[1]};--as:${v.a[2]};--line:${v.line}`;
+ return `<div class="cell" style="${st}"><div class="head"><div class="pie"></div><div><b>${v.n}</b><span>${sq(v.d)}60% ${v.d[0]}<br>${sq(v.s)}30% ${v.s[0]}<br>${sq(v.a)}10% ${v.a[0]}</span></div></div>
+<div class="app"><div class="status"><span>9:41</span><span>●●● ▮</span></div>
+<div class="top"><h1>Recetario</h1><div class="ic">🔍</div></div>
+<div class="chips"><span class="chip on">Todas</span><span class="chip">Arroz</span><span class="chip">Pescado</span><span class="chip">Pollo</span><span class="chip">Pasta</span></div>
+<div class="hero"><small>¿Qué comemos hoy?</small><h2>Te sugerimos Poke</h2><i>🍚</i><button class="go">¡Dame ideas!</button></div>
+<div class="sec">Recetario A–Z <span>24 recetas</span></div>
+${R.map(r=>`<div class="card"><span class="tag">${r[1]} min</span><h3>${r[0]}</h3><div class="kv">Tipo: <b>${r[2]}</b></div><div class="row"><span>${r[3]}</span><span class="ver">Ver receta</span></div></div>`).join("")}
+<div class="nav"><span>♡</span><span>▦</span><span class="plus">+</span><span>✉</span><span>☺</span></div></div></div>`}).join("");
+</script></body></html>
