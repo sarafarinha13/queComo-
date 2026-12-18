@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recetario · rueda del ¿Qué como?</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd8d0;font-family:"Trebuchet MS","Avenir Next",system-ui,sans-serif;display:flex;justify-content:center;padding:30px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{--bg:#fbf3e4;--ink:#2a1b14;--red:#cc3a23;--green:#4f7a35;--lg:#e3ebcf;--card:#fffaf0;
+ width:370px;min-height:900px;background:var(--bg);color:var(--ink);border-radius:38px;padding:22px 18px 100px;position:relative;overflow:hidden;box-shadow:0 10px 40px #0002}
+.status{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:14px;padding:0 6px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.ic{width:42px;height:42px;border-radius:50%;background:var(--lg);display:grid;place-items:center;font-size:18px}
+.q{text-align:center;font-size:30px;font-weight:800;letter-spacing:-.03em;margin:14px 0 2px}
+.q em{font-style:normal;color:var(--red)}
+.hint{text-align:center;font-size:13px;color:#8c7b6f;margin-bottom:6px}
+.wheelbox{position:relative;width:310px;height:322px;margin:0 auto}
+.pointer{position:absolute;left:50%;top:-12px;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid var(--ink);filter:drop-shadow(0 3px 0 #0003)}
+.wheel{position:absolute;left:0;top:14px;width:310px;height:310px;transition:transform 4s cubic-bezier(.12,.7,.1,1)}
+.spin{position:absolute;left:50%;top:50%;margin:6px 0 0 0;transform:translate(-50%,-50%);z-index:4;width:84px;height:84px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);font-weight:800;font-size:15px;letter-spacing:.04em;box-shadow:0 4px 0 #0003}
+.spin:active{transform:translate(-50%,-48%)}
+.res{background:var(--lg);border-radius:24px;padding:14px 16px;margin:10px 0 14px;display:flex;justify-content:space-between;align-items:center}
+.res small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4f7a35}
+.res b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:2px}
+.res .go{background:var(--red);color:#fff;border-radius:99px;padding:10px 18px;font-weight:800;font-size:14px}
+.chips{display:flex;gap:8px;margin-bottom:14px;overflow:hidden}
+.chip{padding:8px 15px;border-radius:99px;background:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.chip.on{background:var(--red);color:#fff}
+.sec{font-size:15px;font-weight:800;margin:6px 4px 10px;display:flex;justify-content:space-between}
+.sec span{color:#8c7b6f;font-weight:600;font-size:12px}
+.card{border-radius:24px;padding:14px 16px;margin-bottom:12px;position:relative;background:var(--card);border:2px solid #e8dcc3}
+.card h3{font-size:17px;letter-spacing:-.02em;max-width:230px}
+.tag{position:absolute;right:14px;top:14px;background:var(--lg);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:800}
+.kv{font-size:12px;margin-top:6px;color:#0009}.kv b{color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;font-weight:700}
+.ver{background:var(--green);color:#fff;border-radius:99px;padding:6px 14px}
+.nav{position:absolute;left:18px;right:18px;bottom:18px;height:62px;border-radius:99px;background:var(--ink);display:flex;justify-content:space-around;align-items:center;color:#fff;font-size:20px}
+.nav .plus{width:52px;height:52px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:28px;font-weight:700;margin-top:-6px}
+</style></head><body>
+<div class="app">
+ <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><h1>Recetario</h1><div class="ic">🔍</div></div>
+ <div class="q">¿Qué <em>como</em>?</div>
+ <div class="hint">Toca la rueda y deja que decida</div>
+ <div class="wheelbox"><div class="pointer"></div><svg class="wheel" id="wheel" viewBox="-160 -160 320 320"></svg><button class="spin" id="spin">GIRA</button></div>
+ <div class="res"><div><small>Te toca</small><b id="rn">Poke</b></div><span class="go">Ver receta</span></div>
+ <div class="chips"><span class="chip on">Todas</span><span class="chip">Arroz</span><span class="chip">Pescado</span><span class="chip">Pollo</span><span class="chip">Pasta</span></div>
+ <div class="sec">Recetario A–Z <span>24 recetas</span></div>
+ <div class="card"><span class="tag">40 min</span><h3>Albóndigas</h3><div class="kv">Tipo: <b>Plato principal</b></div><div class="row"><span>🥓🍲</span><span class="ver">Ver receta</span></div></div>
+ <div class="card"><span class="tag">25 min</span><h3>Arroz 3 delicias</h3><div class="kv">Tipo: <b>Arroz</b></div><div class="row"><span>🍚🍗🍄</span><span class="ver">Ver receta</span></div></div>
+ <div class="nav"><span>♡</span><span>▦</span><span class="plus">+</span><span>✉</span><span>☺</span></div>
+</div>
+<script>
+const S=[["Arroz","🍚"],["Pescado","🐟"],["Pollo","🍗"],["Pasta","🍝"],["Marisco","🦐"],["Poke","🥗"],["Albóndigas","🥓"],["Ensalada","🥬"]];
+const N=S.length,A=360/N,R=150,C=["#cc3a23","#4f7a35"];
+const P=(r,d)=>{const t=d*Math.PI/180;return [r*Math.sin(t),-r*Math.cos(t)]};
+let h=`<circle r="158" fill="#2a1b14"/>`;
+S.forEach((s,i)=>{const a0=i*A,a1=a0+A,[x0,y0]=P(R,a0),[x1,y1]=P(R,a1),m=a0+A/2;
+ h+=`<path d="M0 0L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z" fill="${C[i%2]}" stroke="#fbf3e4" stroke-width="3"/>
+ <g transform="rotate(${m-90})"><text x="56" y="5" font-size="13" font-weight="800" fill="#fff" font-family="Trebuchet MS,sans-serif">${s[0]}</text><text x="134" y="8" font-size="22" text-anchor="middle">${s[1]}</text></g>`});
+for(let i=0;i<24;i++){const [x,y]=P(154,i*15);h+=`<circle cx="${x}" cy="${y}" r="2" fill="#fbf3e4"/>`}
+const w=document.getElementById("wheel");w.innerHTML=h;
+let rot=0,busy=false;
+const land=i=>-(i*A+A/2);
+rot=land(5);w.style.transition="none";w.style.transform=`rotate(${rot}deg)`;
+document.getElementById("spin").onclick=()=>{if(busy)return;busy=true;
+ const i=Math.floor(Math.random()*N);
+ rot=Math.floor(rot/360)*360-360*5+land(i);
+ w.style.transition="";w.style.transform=`rotate(${rot}deg)`;
+ setTimeout(()=>{document.getElementById("rn").textContent=S[i][0];busy=false},4100)};
+</script></body></html>
